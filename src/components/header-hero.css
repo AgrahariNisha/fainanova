@@ -11,21 +11,21 @@
 /* —— Header —— */
 .site-header {
   position: fixed;
-  top: 1.25rem;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  padding: 0;
   pointer-events: none;
-  transition: top 0.3s ease;
+  transition: top 0.35s ease;
 }
 
 .site-header--scrolled {
-  top: 0.75rem;
+  top: 0;
 }
 
 .site-header__inner {
-  max-width: 90rem;
+  max-width: 100%;
   margin: 0 auto;
   pointer-events: auto;
   overflow: visible;
@@ -36,41 +36,32 @@
   align-items: center;
   justify-content: space-between;
   gap: clamp(0.5rem, 1.2vw, 1rem);
-  min-height: var(--header-bar-height);
-  padding: 0.35rem clamp(0.85rem, 2vw, 1.35rem);
-  background: #ffffff;
+  width: 100%;
+  max-width: 100%;
+  min-height: clamp(4.25rem, 5vw, 5.1rem);
+  padding: 0 clamp(0.65rem, 1.6vw, 1.1rem);
+  background: #fff;
   overflow: visible;
-  border-radius: 9999px;
-  box-shadow: 0 10px 36px rgba(84, 30, 97, 0.14);
+  border-radius: 0;
+  box-shadow: 0 8px 28px rgba(32, 16, 56, 0.1);
   border: 1px solid rgba(84, 30, 97, 0.08);
-  transition:
-    min-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    padding 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.45s ease;
+  border-top: 0;
+  transition: none;
 }
 
 .site-header--scrolled .site-header__inner {
-  max-width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
 }
 
 .site-header--scrolled .site-header__bar {
-  min-height: auto;
-  width: fit-content;
-  max-width: 100%;
-  padding: 0.3rem 1rem;
-  box-shadow: 0 8px 28px rgba(84, 30, 97, 0.14);
-  justify-content: center;
-}
-
-.site-header__logo-slot--scrolled-only {
-  justify-content: center;
-  margin: 0;
-}
-
-.site-header--scrolled .site-header__logo--faina {
-  height: clamp(4.5rem, 7vw, 5.75rem);
-  max-width: min(280px, 72vw);
+  min-height: clamp(4.2rem, 5.4vw, 5.3rem);
+  width: clamp(12.5rem, 17vw, 16.5rem);
+  max-width: calc(100vw - 1rem);
+  padding: 0;
+  box-shadow: 0 10px 30px rgba(32, 16, 56, 0.12);
+  justify-content: flex-start;
+  overflow: hidden;
 }
 
 .site-header__actions {
@@ -87,18 +78,7 @@
 .site-header__zone--left,
 .site-header__nav-mid,
 .site-header__nav-cluster {
-  transition:
-    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0.4s ease,
-    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.site-header--scrolled .site-header__nav-mid {
-  display: none;
-}
-
-.site-header--scrolled .site-header__menu-btn {
-  display: none;
+  transition: none;
 }
 
 .site-header__zone--left {
@@ -117,10 +97,7 @@
   gap: clamp(0.35rem, 0.9vw, 0.65rem);
   min-width: 0;
   padding: 0 clamp(0.25rem, 0.8vw, 0.5rem);
-  transition:
-    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0.4s ease,
-    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: none;
 }
 
 .site-header__nav-cluster {
@@ -258,15 +235,21 @@
   flex-shrink: 0;
   text-decoration: none;
   line-height: 0;
+  transition: none;
 }
 
 .site-header__logo-slot--left {
   justify-content: flex-start;
-  margin-right: clamp(0.15rem, 0.6vw, 0.45rem);
+  width: clamp(12.8rem, 17vw, 17.5rem);
+  height: clamp(4.8rem, 5.9vw, 6rem);
+  overflow: hidden;
+  margin-left: clamp(-0.6rem, -0.8vw, -0.2rem);
+  margin-right: clamp(0.25rem, 0.8vw, 0.65rem);
 }
 
 .site-header__logo-slot--right {
   justify-content: flex-end;
+  margin-right: clamp(-1.8rem, -2.25vw, -0.6rem);
 }
 
 .site-header__nav-right {
@@ -285,9 +268,9 @@
   gap: 0.25rem;
   padding: 0.35rem clamp(0.3rem, 0.65vw, 0.5rem);
   text-decoration: none;
-  color: var(--faina-gray);
+  color: var(--faina-purple-deep);
   font-size: clamp(0.72rem, 0.85vw, 0.82rem);
-  font-weight: 500;
+  font-weight: 800;
   letter-spacing: 0.02em;
   border-radius: 0.5rem;
   transition: color 0.2s;
@@ -302,6 +285,7 @@
   width: 1.35rem;
   height: 1.35rem;
   color: var(--faina-purple);
+  filter: none;
 }
 
 .nav-item__label {
@@ -309,6 +293,7 @@
   align-items: center;
   gap: 0.2rem;
   white-space: nowrap;
+  font-weight: 800;
 }
 
 .nav-item__chevron {
@@ -328,35 +313,53 @@
 }
 
 .site-header__logo--faina {
-  height: clamp(5.75rem, 8.5vw, 7.25rem);
-  width: auto;
-  max-width: min(320px, 38vw);
-  object-fit: contain;
-  object-position: right center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
   display: block;
-  transition:
-    height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-    max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: none;
 }
 
 .site-header--scrolled .site-header__logo--faina {
-  height: clamp(5.5rem, 8vw, 6.85rem);
-  max-width: min(340px, 44vw);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
 }
 
 .site-header__logo--nova {
-  height: clamp(5.5rem, 8vw, 6.85rem);
+  height: clamp(6.6rem, 8.6vw, 8.3rem);
   width: auto;
-  max-width: min(175px, 20vw);
+  max-width: min(320px, 28vw);
   object-fit: contain;
   object-position: left center;
   display: block;
-  transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: none;
 }
 
 .site-header--scrolled .site-header__logo--nova {
-  height: clamp(5.35rem, 7.75vw, 6.65rem);
-  max-width: min(190px, 24vw);
+  height: clamp(6.6rem, 9.25vw, 8.5rem);
+  max-width: min(320px, 28vw);
+}
+
+.site-header--scrolled .site-header__nav-mid,
+.site-header--scrolled .site-header__bar-end {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.site-header--scrolled .site-header__logo-slot--left {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
 }
 
 .site-header__cta {
@@ -368,7 +371,7 @@
   background: var(--faina-purple);
   color: #fff;
   font-size: clamp(0.75rem, 0.9vw, 0.85rem);
-  font-weight: 600;
+  font-weight: 800;
   text-decoration: none;
   border-radius: 9999px;
   white-space: nowrap;
@@ -392,7 +395,7 @@
   height: 2.35rem;
   padding: 0;
   border: 1px solid rgba(84, 30, 97, 0.12);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.88);
   color: var(--faina-purple);
   cursor: pointer;
   border-radius: 50%;
@@ -614,30 +617,30 @@
 
 /* —— Large desktop —— */
 @media (min-width: 1280px) {
-  .site-header__logo--faina {
-    height: 8rem;
-    max-width: 360px;
+  .site-header__logo-slot--left {
+    width: clamp(14rem, 18vw, 20rem);
+    height: clamp(5rem, 6vw, 6.35rem);
   }
 
   .site-header__logo--nova {
-    height: 7.35rem;
-    max-width: 200px;
+    height: 7.5rem;
+    max-width: 235px;
   }
 
   .site-header--scrolled .site-header__logo--faina {
-    height: 7.5rem;
+    height: 100%;
   }
 
   .site-header--scrolled .site-header__logo--nova {
-    height: 7rem;
+    height: 6rem;
   }
 }
 
 /* —— Tablet / mobile nav collapse —— */
 @media (max-width: 1100px) {
   .site-header__bar {
-    padding: 0.5rem 1rem;
-    min-height: 4.75rem;
+    padding: 0.05rem 0.7rem;
+    min-height: 3.35rem;
   }
 
   .site-header__nav-mid {
@@ -656,54 +659,89 @@
     display: inline-flex;
   }
 
+  .site-header__logo-slot--left {
+    width: min(13rem, 48vw);
+    height: 4.1rem;
+    margin-left: -0.35rem;
+    overflow: hidden;
+  }
+
   .site-header__logo--faina {
-    height: 4.25rem;
-    max-width: min(220px, 42vw);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
   }
 
   .site-header__logo--nova {
-    height: 3.95rem;
-    max-width: min(155px, 32vw);
+    height: 4.35rem;
+    max-width: min(170px, 32vw);
   }
 
   .site-header--scrolled .site-header__logo--faina {
-    height: 4.85rem;
-    max-width: min(260px, 48vw);
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
   }
 
   .site-header--scrolled .site-header__logo--nova {
-    height: 4.55rem;
-    max-width: min(165px, 34vw);
+    height: 4rem;
+    max-width: min(170px, 34vw);
   }
 
   .site-header--scrolled .site-header__bar {
-    min-height: 4.85rem;
-    padding: 0.45rem 1.15rem;
+    min-height: 3.25rem;
+    padding: 0.05rem 0.7rem;
+    width: auto;
+    max-width: 100%;
+    justify-content: space-between;
+    overflow: visible;
+  }
+
+  .site-header--scrolled .site-header__bar-end {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    width: auto;
+    margin-left: auto;
+    overflow: visible;
+  }
+
+  .site-header--scrolled .site-header__logo-slot--left {
+    width: min(12rem, 46vw);
+    height: 3.7rem;
+    margin-left: -0.35rem;
+    margin-right: clamp(0.25rem, 0.8vw, 0.65rem);
+    overflow: hidden;
   }
 }
 
 @media (max-width: 640px) {
   .site-header {
-    top: 0.65rem;
-    padding: 0 0.65rem;
+    top: 0;
+    padding: 0;
   }
 
-  .site-header__logo--faina {
-    height: 3.35rem;
-    max-width: min(190px, 46vw);
+  .site-header__logo-slot--left {
+    width: min(11.5rem, 50vw);
+    height: 3.65rem;
   }
 
   .site-header__logo--nova {
-    height: 3.05rem;
-    max-width: min(130px, 36vw);
+    height: 3.55rem;
+    max-width: min(130px, 34vw);
   }
 
   .site-header--scrolled .site-header__logo--faina {
-    height: 3.75rem;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
   }
 
   .site-header--scrolled .site-header__logo--nova {
-    height: 3.45rem;
+    height: 3.35rem;
   }
 
   .hero__content {

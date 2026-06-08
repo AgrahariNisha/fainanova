@@ -1,11 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import mapImg from "../assets/map.png";
+import gm1 from "../assets/gm1.png";
+import gm2 from "../assets/gm2.png";
+import gm3 from "../assets/gm3.png";
+import gm4 from "../assets/gm4.png";
+import gm5 from "../assets/gm5.png";
 import grapeSeasonImg from "../assets/grapes export season.png";
 import marketTrendImg from "../assets/market trend.png";
 import packagingImg from "../assets/packaging solution.png";
 import supplyChainImg from "../assets/supply chain.png";
 import "../styles/story-pages.css";
+
+const heroSlides = [gm1, gm2, gm3, gm4, gm5];
 
 const marketSections = [
   {
@@ -53,8 +59,17 @@ const marketSections = [
 export default function GlobalMarketsPage() {
   return (
     <main className="story-page">
-      <section className="story-hero">
-        <img src={mapImg} alt="Global export market map" className="story-hero__image" />
+      <section className="story-hero story-hero--slider">
+        <div className="story-hero__slider" aria-hidden="true">
+          {[...heroSlides, ...heroSlides].map((slide, index) => (
+            <img
+              key={`${slide}-${index}`}
+              src={slide}
+              alt=""
+              className="story-hero__slide-image"
+            />
+          ))}
+        </div>
         <div className="story-hero__content">
           <p className="story-eyebrow">Global Markets</p>
           <h1 className="story-hero__title">Market Knowledge For Reliable Fresh Produce Exports</h1>

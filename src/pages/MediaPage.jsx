@@ -1,13 +1,22 @@
 import { ArrowRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImg from "../assets/hero1.png";
+import mediaVideo from "../assets/about page vedio.mp4";
 import "../styles/story-pages.css";
 
 export default function MediaPage() {
   return (
     <main className="story-page media-page">
       <section className="story-hero story-hero--compact">
-        <img src={heroImg} alt="Faina produce story" className="story-hero__image" />
+        <video
+          className="story-hero__video"
+          src={mediaVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={heroImg}
+        />
         <div className="story-hero__content">
           <p className="story-eyebrow">Media</p>
           <h1 className="story-hero__title">Watch Our Story</h1>
@@ -31,11 +40,12 @@ export default function MediaPage() {
               </div>
             </div>
             <div className="media-video__frame">
-              <iframe
-                src="https://www.youtube.com/embed/pioRc1Dipjs"
-                title="Faina Universal Co. story video"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
+              <video
+                src={mediaVideo}
+                controls
+                playsInline
+                preload="metadata"
+                poster={heroImg}
               />
             </div>
             <Link to="/request-quote" className="story-button">

@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Globe, Leaf, Share2, Handshake } from "lucide-react";
+import { Globe, Handshake, Leaf, MapPinned, Users } from "lucide-react";
 import { useCountUp, useInViewOnce } from "../hooks/useCountUp";
 import CountryModal from "./CountryModal";
 import "../styles/product-detail.css";
-import mapImage from "../assets/map.png";
+import mapImage from "../assets/mp.png";
 import grapesProduct from "../assets/GRAPES.png";
 import pomegranateProduct from "../assets/POMEGRANATES.png";
 import bananaProduct from "../assets/BANANA.png";
@@ -25,16 +25,42 @@ const featureCards = [
 ];
 
 const presenceStats = [
-  { id: "countries", end: 50, suffix: "+", label: "Countries Served", icon: Globe },
-  { id: "volume", end: 100, suffix: "K+ MT", label: "Annual Export Volume", icon: Leaf },
-  { id: "network", text: "Global", label: "Distribution Network", icon: Share2 },
-  { id: "partners", end: 100, suffix: "+", label: "Global Partners", icon: Handshake },
+  { id: "countries", end: 25, suffix: "+", label: "Countries Served", icon: Globe },
+  { id: "volume", end: 50000, suffix: " MT", label: "Annual Volume", icon: Leaf, format: true },
+  { id: "farmers", text: "10K+", label: "Farmers", icon: Users },
+  { id: "states", end: 8, suffix: "+", label: "States", icon: MapPinned },
 ];
+
+const countryFlagCodes = {
+  uae: "AE",
+  uk: "GB",
+  germany: "DE",
+  china: "CN",
+  iran: "IR",
+  iraq: "IQ",
+  oman: "OM",
+  qatar: "QA",
+  bahrain: "BH",
+  egypt: "EG",
+  afghanistan: "AF",
+  chile: "CL",
+  spain: "ES",
+  "south-africa": "ZA",
+  netherlands: "NL",
+  russia: "RU",
+  malaysia: "MY",
+};
+
+function getFlagUrl(countryId) {
+  const code = countryFlagCodes[countryId] ?? "";
+  return code ? `https://flagcdn.com/w40/${code.toLowerCase()}.png` : "";
+}
 
 export const countryData = [
   {
     id: "uae",
     name: "United Arab Emirates",
+    flag: "🇦🇪",
     mapLabel: "UAE",
     volume: "12,500 MT",
     topProducts: [
@@ -47,33 +73,9 @@ export const countryData = [
     left: "59%",
   },
   {
-    id: "usa",
-    name: "United States",
-    mapLabel: "USA",
-    volume: "18,000 MT",
-    topProducts: [
-      { name: "Grapes", src: grapesProduct },
-      { name: "Banana", src: bananaProduct },
-      { name: "Rice", src: riceProduct },
-    ],
-    top: "37%",
-    left: "16%",
-  },
-  {
-    id: "canada",
-    name: "Canada",
-    mapLabel: "Canada",
-    volume: "8,200 MT",
-    topProducts: [
-      { name: "Grapes", src: grapesProduct },
-      { name: "Pomegranate", src: pomegranateProduct },
-    ],
-    top: "19%",
-    left: "13%",
-  },
-  {
     id: "uk",
     name: "United Kingdom",
+    flag: "🇬🇧",
     mapLabel: "UK",
     volume: "6,500 MT",
     topProducts: [
@@ -86,6 +88,7 @@ export const countryData = [
   {
     id: "germany",
     name: "Germany",
+    flag: "🇩🇪",
     mapLabel: "Germany",
     volume: "7,100 MT",
     topProducts: [
@@ -98,6 +101,7 @@ export const countryData = [
   {
     id: "china",
     name: "China",
+    flag: "🇨🇳",
     mapLabel: "China",
     volume: "16,800 MT",
     topProducts: [
@@ -108,32 +112,113 @@ export const countryData = [
     left: "80%",
   },
   {
-    id: "japan",
-    name: "Japan",
-    mapLabel: "Japan",
-    volume: "5,700 MT",
+    id: "iran",
+    name: "Iran",
+    flag: "🇮🇷",
+    mapLabel: "Iran",
+    volume: "6,400 MT",
     topProducts: [
       { name: "Grapes", src: grapesProduct },
       { name: "Rice", src: riceProduct },
     ],
-    top: "41%",
-    left: "89%",
+    top: "42%",
+    left: "59%",
   },
   {
-    id: "brazil",
-    name: "Brazil",
-    mapLabel: "Brazil",
-    volume: "11,200 MT",
+    id: "iraq",
+    name: "Iraq",
+    flag: "🇮🇶",
+    mapLabel: "Iraq",
+    volume: "5,800 MT",
+    topProducts: [
+      { name: "Grapes", src: grapesProduct },
+      { name: "Pomegranate", src: pomegranateProduct },
+    ],
+    top: "43%",
+    left: "56%",
+  },
+  {
+    id: "oman",
+    name: "Oman",
+    flag: "🇴🇲",
+    mapLabel: "Oman",
+    volume: "4,900 MT",
     topProducts: [
       { name: "Banana", src: bananaProduct },
       { name: "Rice", src: riceProduct },
     ],
-    top: "66%",
-    left: "28%",
+    top: "51%",
+    left: "61%",
+  },
+  {
+    id: "qatar",
+    name: "Qatar",
+    flag: "🇶🇦",
+    mapLabel: "Qatar",
+    volume: "3,700 MT",
+    topProducts: [
+      { name: "Grapes", src: grapesProduct },
+      { name: "Banana", src: bananaProduct },
+    ],
+    top: "48%",
+    left: "58%",
+  },
+  {
+    id: "bahrain",
+    name: "Bahrain",
+    flag: "🇧🇭",
+    mapLabel: "Bahrain",
+    volume: "3,200 MT",
+    topProducts: [
+      { name: "Grapes", src: grapesProduct },
+      { name: "Pomegranate", src: pomegranateProduct },
+    ],
+    top: "47%",
+    left: "57%",
+  },
+  {
+    id: "egypt",
+    name: "Egypt",
+    flag: "🇪🇬",
+    mapLabel: "Egypt",
+    volume: "5,100 MT",
+    topProducts: [
+      { name: "Grapes", src: grapesProduct },
+      { name: "Rice", src: riceProduct },
+    ],
+    top: "48%",
+    left: "50%",
+  },
+  {
+    id: "afghanistan",
+    name: "Afghanistan",
+    flag: "🇦🇫",
+    mapLabel: "Afghanistan",
+    volume: "4,200 MT",
+    topProducts: [
+      { name: "Grapes", src: grapesProduct },
+      { name: "Pomegranate", src: pomegranateProduct },
+    ],
+    top: "42%",
+    left: "64%",
+  },
+  {
+    id: "chile",
+    name: "Chile",
+    flag: "🇨🇱",
+    mapLabel: "Chile",
+    volume: "4,400 MT",
+    topProducts: [
+      { name: "Grapes", src: grapesProduct },
+      { name: "Banana", src: bananaProduct },
+    ],
+    top: "78%",
+    left: "26%",
   },
   {
     id: "spain",
     name: "Spain",
+    flag: "🇪🇸",
     mapLabel: "Spain",
     volume: "4,600 MT",
     topProducts: [
@@ -146,6 +231,7 @@ export const countryData = [
   {
     id: "south-africa",
     name: "South Africa",
+    flag: "🇿🇦",
     mapLabel: "South Africa",
     volume: "9,000 MT",
     topProducts: [
@@ -158,6 +244,7 @@ export const countryData = [
   {
     id: "netherlands",
     name: "Netherlands",
+    flag: "🇳🇱",
     mapLabel: "Netherlands",
     volume: "4,100 MT",
     topProducts: [
@@ -170,6 +257,7 @@ export const countryData = [
   {
     id: "russia",
     name: "Russia",
+    flag: "🇷🇺",
     mapLabel: "Russia",
     volume: "5,900 MT",
     topProducts: [
@@ -182,6 +270,7 @@ export const countryData = [
   {
     id: "malaysia",
     name: "Malaysia",
+    flag: "🇲🇾",
     mapLabel: "Malaysia",
     volume: "4,800 MT",
     topProducts: [
@@ -202,7 +291,7 @@ function PresenceStat({ stat, animate }) {
       ? stat.text
       : "—"
     : animate
-      ? `${count}${stat.suffix}`
+      ? `${stat.format ? count.toLocaleString("en-IN") : count}${stat.suffix}`
       : `0${stat.suffix}`;
 
   return (
@@ -292,7 +381,15 @@ export default function GlobalPresence() {
                 className="global-presence__country-item"
                 onClick={() => setSelectedCountry(country.id)}
               >
-                {country.name}
+                <span className="global-presence__country-flag" aria-hidden="true">
+                  <img
+                    src={getFlagUrl(country.id)}
+                    alt=""
+                    className="global-presence__country-flag-img"
+                    loading="lazy"
+                  />
+                </span>
+                <span>{country.name}</span>
               </button>
             ))}
           </div>

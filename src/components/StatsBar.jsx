@@ -1,11 +1,11 @@
-import { Globe, Leaf, Share2, Calendar } from "lucide-react";
+import { Globe, Leaf, MapPinned, Users } from "lucide-react";
 import { useCountUp, useInViewOnce } from "../hooks/useCountUp";
 
 const stats = [
-  { id: "countries", end: 50, suffix: "+", label: "Countries Served", icon: Globe },
-  { id: "volume", end: 1, suffix: "M+", label: "MT Annual Volume", icon: Leaf },
-  { id: "network", text: "Global", label: "Distribution Network", icon: Share2 },
-  { id: "years", end: 20, suffix: "+", label: "Years of Excellence", icon: Calendar },
+  { id: "countries", end: 25, suffix: "+", label: "Countries Served", icon: Globe },
+  { id: "volume", end: 50000, suffix: " MT", label: "Annual Volume", icon: Leaf, format: true },
+  { id: "farmers", text: "10K+", label: "Farmers", icon: Users },
+  { id: "states", end: 8, suffix: "+", label: "States", icon: MapPinned },
 ];
 
 function StatValue({ stat, animate }) {
@@ -17,7 +17,7 @@ function StatValue({ stat, animate }) {
 
   return (
     <span className="stats-bar__value">
-      {animate ? `${count}${stat.suffix}` : `0${stat.suffix}`}
+      {animate ? `${stat.format ? count.toLocaleString("en-IN") : count}${stat.suffix}` : `0${stat.suffix}`}
     </span>
   );
 }

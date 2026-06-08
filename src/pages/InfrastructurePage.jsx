@@ -13,6 +13,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import infraHero from "../assets/infrastructure.png";
+import storyHeroVideo from "../assets/about page vedio.mp4";
 import farmImg from "../assets/farm.png";
 import packingImg from "../assets/packing.png";
 import coldImg from "../assets/global.png";
@@ -55,9 +56,9 @@ const infrastructureCards = [
 ];
 
 const stats = [
-  { end: 500, suffix: "+", label: "Farming Partners", text: "Strong network of trusted farms", icon: Warehouse },
+  { end: 10000, suffix: "+", label: "Farming Partners", text: "Strong network of trusted farms", icon: Warehouse },
   { end: 50000, suffix: "+", label: "Sq. Ft. Facility", text: "Advanced packing and processing area", icon: Boxes },
-  { end: 10000, suffix: "+", label: "MT Capacity", text: "Cold storage capacity for freshness", icon: Snowflake },
+  { end: 50000, suffix: "+", label: "MT Capacity", text: "Cold storage capacity for freshness", icon: Snowflake },
   { end: 25, suffix: "+", label: "Countries", text: "Global reach with reliable exports", icon: Globe2 },
 ];
 
@@ -96,7 +97,15 @@ export default function InfrastructurePage() {
   return (
     <main className="story-page story-page--footer-gap">
       <section className="story-hero">
-        <img src={infraHero} alt="Faina infrastructure and supply facility" className="story-hero__image" />
+        <video
+          className="story-hero__video"
+          src={storyHeroVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={infraHero}
+        />
         <div className="story-hero__content">
           <p className="story-eyebrow">Our Infrastructure</p>
           <h1 className="story-hero__title">Infrastructure Built For Global Supply</h1>
@@ -105,7 +114,7 @@ export default function InfrastructurePage() {
             delivery of fresh produce from farms to global markets.
           </p>
           <Link to="/request-quote" className="story-button">
-            Explore Our Capabilities <ArrowRight size={18} />
+            Contact Our Team <ArrowRight size={18} />
           </Link>
         </div>
       </section>
@@ -143,28 +152,45 @@ export default function InfrastructurePage() {
         </div>
       </section>
 
-      <section className="story-section">
-        <div className="story-section__inner split-panel">
-          <div className="split-panel__copy">
-            <p className="story-eyebrow">Quality & Food Safety</p>
-            <h2>Commitment To Excellence</h2>
-            <p>
-              Our infrastructure is designed to maintain high standards of quality and food safety at every
-              step, from hygienic handling to final dispatch.
-            </p>
-            <ul>
-              <li>Hygienic handling and processing</li>
-              <li>Regular quality testing and monitoring</li>
-              <li>Compliance with global food safety standards</li>
-              <li>Traceability from farm to final delivery</li>
-            </ul>
-            <Link to="/certifications" className="story-button">
-              Quality Assurance <ArrowRight size={18} />
-            </Link>
-          </div>
-          <img src={labImg} alt="Quality inspection lab" className="split-panel__image" loading="lazy" />
-        </div>
-      </section>
+     <section className="story-section">
+  <div className="story-section__inner split-panel">
+    <div className="split-panel__copy">
+      <p className="story-eyebrow">Quality & Food Safety</p>
+      <h2>Commitment To Excellence</h2>
+
+      <p>
+        At Faina Universal, quality is not a checkpoint — it is a continuous
+        process. Every stage of our operations is guided by strict quality
+        standards designed to ensure consistency, food safety, and customer
+        satisfaction.
+      </p>
+
+      <p>
+        Our teams work closely with growers, suppliers, and logistics partners
+        to maintain the integrity of products throughout the supply chain and
+        deliver produce that meets international market expectations.
+      </p>
+
+      <ul>
+        <li>Hygienic handling and processing</li>
+        <li>Regular quality testing and monitoring</li>
+        <li>Compliance with global food safety standards</li>
+        <li>Traceability from farm to final delivery</li>
+      </ul>
+
+      <Link to="/certifications" className="story-button">
+        Quality Assurance <ArrowRight size={18} />
+      </Link>
+    </div>
+
+    <img
+      src={labImg}
+      alt="Quality inspection lab"
+      className="split-panel__image"
+      loading="lazy"
+    />
+  </div>
+</section>
 
       <section className="story-section story-section--soft">
         <div className="story-section__inner">

@@ -1,4 +1,5 @@
 import certBlank from "../assets/cert-blank.svg";
+import certApeda from "../assets/certs/apeda.png";
 import certAeo from "../assets/RIHAN/CERTIFICATE/AEO.jpg";
 import certAgmark from "../assets/RIHAN/CERTIFICATE/AGMARK.png";
 import certBrcgs from "../assets/RIHAN/CERTIFICATE/BRCGS GLOBAL STANDARD for FOOD SAFETY.jpg";
@@ -6,22 +7,25 @@ import certGlobalgap from "../assets/RIHAN/CERTIFICATE/Global G.A.P. Global Good
 import certGrasp from "../assets/RIHAN/CERTIFICATE/GRASP Global G.A.P GLOBAL G.A.P Risk Assessment on Social Practice-.png";
 import certSedex from "../assets/RIHAN/CERTIFICATE/Sedex SMETA Sedex Supplier Ethical Data Exchange.jpg";
 import certStarExport from "../assets/RIHAN/CERTIFICATE/STAR EXPORT HOUSE.png";
+import certCoconut from "../assets/RIHAN/CERTIFICATE/CD.png";
+import certIec from "../assets/RIHAN/CERTIFICATE/IEC.png";
+import certSpring from "../assets/RIHAN/CERTIFICATE/SPRING.png";
+import certIrrigation from "../assets/RIHAN/CERTIFICATE/IFA.png";
+import certFssai from "../assets/RIHAN/CERTIFICATE/FSSAI.png";
 
 export const certificationsPageData = {
-  title: "Qualification and Authentication",
-  subtitle:
-    "Internationally recognised certifications that demonstrate our commitment to quality, safety and ethical trade.",
+  title: "Our Certificate",
   categories: [
     {
       id: "export",
       title: "Export Certifications",
       items: [
-        { name: "APEDA", image: certBlank, isPlaceholder: true },
-        { name: "IEC", subtitle: "Importer-Exporter Code", image: certBlank, isPlaceholder: true },
+        { name: "APEDA", image: certApeda },
+        { name: "IEC", subtitle: "Importer Exporter Code", image: certIec },
         { name: "Agmark", image: certAgmark },
-        { name: "AEO", subtitle: "Indian Customs", image: certAeo },
+        { name: "AEO", subtitle: "AEO", image: certAeo },
         { name: "Star Export House", image: certStarExport },
-        { name: "Coconut Development Board", image: certBlank, isPlaceholder: true },
+        { name: "Coconut Development", image: certCoconut },
       ],
     },
     {
@@ -29,16 +33,14 @@ export const certificationsPageData = {
       title: "Food Safety Certifications",
       items: [
         {
-          name: "BRC",
-          subtitle: "BRC British Retail Consortium",
-          description: "BRGS Food Safety CERTIFICATED",
+          name: "BRCGS",
+          subtitle: "BRCGS GLOBAL STANDARD for FOOD SAFETY",
           image: certBrcgs,
         },
         {
           name: "FSSAI",
-          subtitle: "FSSAI Food Safety and Standards Authority of India",
-          image: certBlank,
-          isPlaceholder: true,
+          subtitle: "Food Safety and Standards Authority of India",
+          image: certFssai,
         },
       ],
     },
@@ -47,19 +49,13 @@ export const certificationsPageData = {
       title: "Social Certifications",
       items: [
         {
-          name: "GRASP",
-          subtitle: "GRASP Global G.A.P – GLOBALG.A.P Risk Assessment on Social Practice",
+          name: "GRASP Global G.A.P",
+          subtitle: "GLOBALG.A.P Risk Assessment on Social Practice",
           image: certGrasp,
         },
         {
-          name: "Rainforest Alliance",
-          subtitle: "Rainforest Alliance Certified",
-          image: certBlank,
-          isPlaceholder: true,
-        },
-        {
-          name: "Sedex SMETA",
-          subtitle: "Sedex Supplier Ethical Data Exchange",
+          name: "Sedex",
+          subtitle: "Supplier Ethical Data Exchange",
           image: certSedex,
         },
       ],
@@ -69,14 +65,20 @@ export const certificationsPageData = {
       title: "Field Certifications",
       items: [
         {
-          name: "Global G.A.P",
-          subtitle: "Global G.A.P – Global Good Agricultural Practices",
+          name: "GLOBALG.A.P.",
+          subtitle: "Global Good Agricultural Practices",
           image: certGlobalgap,
         },
         {
-          name: "Global G.A.P SPRING",
-          subtitle: "Global G.A.P SPRING – Sustainable Program for Irrigation and Groundwater",
-          image: certBlank,
+          name: "Integrated Farm Assurance",
+          subtitle: "(IFA) SMART Plants",
+          image: certIrrigation,
+          isPlaceholder: true,
+        },
+        {
+          name: "Program for Irrigation and",
+          subtitle: "Groundwater Use (SPRING)",
+          image: certSpring,
           isPlaceholder: true,
         },
       ],

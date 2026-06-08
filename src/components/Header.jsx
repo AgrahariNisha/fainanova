@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import fainaLogo from "../assets/faina-transparent.png";
-import novaLogo from "../assets/nova-transparent.png";
+import novaLogo from "../assets/nf1.png";
 import {
   Home,
   Users,
@@ -23,10 +23,10 @@ const leftNav = [
 ];
 
 const rightNav = [
-  { label: "Cultivation", icon: Sprout, path: "/cultivation" },
+  { label: "Growing Excellence", icon: Sprout, path: "/cultivation" },
   { label: "Infrastructure", icon: Building2, path: "/infrastructure" },
   { label: "Global Markets", icon: Globe, path: "/markets" },
-  { label: "Certifications", icon: Award, path: "/certifications" },
+  { label: "Certificate", icon: Award, path: "/certifications" },
   { label: "Media", icon: Film, path: "/media" },
 ];
 
@@ -168,72 +168,56 @@ export default function Header() {
     <header className={`site-header${isScrolled ? " site-header--scrolled" : ""}`}>
       <div className="site-header__inner">
         <div className="site-header__bar">
-          {isScrolled ? (
-            <Link
-              to="/"
-              className="site-header__logo-slot site-header__logo-slot--scrolled-only"
-              onClick={closeMobile}
-            >
-              <img
-                src={fainaLogo}
-                alt="Faina Universal Co."
-                className="site-header__logo site-header__logo--faina"
-              />
-            </Link>
-          ) : (
-            <>
-              <Link to="/" className="site-header__logo-slot site-header__logo-slot--left" onClick={closeMobile}>
-                <img
-                  src={fainaLogo}
-                  alt="Faina Universal Co."
-                  className="site-header__logo site-header__logo--faina"
+          <Link to="/" className="site-header__logo-slot site-header__logo-slot--left" onClick={closeMobile}>
+            <img
+              src={fainaLogo}
+              alt="Faina Universal Co."
+              className="site-header__logo site-header__logo--faina"
+            />
+          </Link>
+
+          <div className="site-header__nav-mid">
+            <nav className="site-header__nav-cluster" aria-label="Primary">
+              {leftNav.map((item) => (
+                <NavItem
+                  key={item.label}
+                  item={item}
+                  isActive={isActive(item.path)}
+                  onNavigate={closeMobile}
                 />
-              </Link>
+              ))}
+              <ProductsNavDropdown isActive={productsActive} onNavigate={closeMobile} />
+              {rightNav.map((item) => (
+                <NavItem
+                  key={item.label}
+                  item={item}
+                  isActive={isActive(item.path)}
+                  onNavigate={closeMobile}
+                />
+              ))}
+            </nav>
 
-              <div className="site-header__nav-mid">
-                <nav className="site-header__nav-cluster" aria-label="Primary">
-                  {leftNav.map((item) => (
-                    <NavItem
-                      key={item.label}
-                      item={item}
-                      isActive={isActive(item.path)}
-                      onNavigate={closeMobile}
-                    />
-                  ))}
-                  <ProductsNavDropdown isActive={productsActive} onNavigate={closeMobile} />
-                  {rightNav.map((item) => (
-                    <NavItem
-                      key={item.label}
-                      item={item}
-                      isActive={isActive(item.path)}
-                      onNavigate={closeMobile}
-                    />
-                  ))}
-                </nav>
+            <Link to="/request-quote" className="site-header__cta">
+              Request a Quote
+              <ArrowRight size={18} strokeWidth={2.25} />
+            </Link>
+          </div>
 
-                <Link to="/request-quote" className="site-header__cta">
-                  Request a Quote
-                  <ArrowRight size={18} strokeWidth={2.25} />
-                </Link>
-              </div>
+          <div className="site-header__bar-end">
+            <Link to="/" className="site-header__logo-slot site-header__logo-slot--right" onClick={closeMobile}>
+              <img src={novaLogo} alt="Nova Fresh" className="site-header__logo site-header__logo--nova" />
+            </Link>
 
-              <div className="site-header__bar-end">
-                <Link to="/" className="site-header__logo-slot site-header__logo-slot--right" onClick={closeMobile}>
-                  <img src={novaLogo} alt="Nova Fresh" className="site-header__logo site-header__logo--nova" />
-                </Link>
-
-                <button
-                  type="button"
-                  className="site-header__menu-btn"
-                  aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                  aria-expanded={mobileOpen}
-                  onClick={() => setMobileOpen((o) => !o)}
-                >
-                  {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-              </div>
-            </>
-          )}
+            <button
+              type="button"
+              className="site-header__menu-btn"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((o) => !o)}
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
 
         <div className={`site-header__mobile${mobileOpen ? " site-header__mobile--open" : ""}`}>

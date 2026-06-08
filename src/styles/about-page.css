@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap');
+
 .about-page {
   width: 100%;
   min-height: 100vh;
@@ -7,7 +9,7 @@
 
 .about-hero {
   position: relative;
-  min-height: clamp(64vh, 70vh, 80vh);
+  min-height: clamp(72vh, 78vh, 88vh);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -54,7 +56,7 @@
 .about-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 5, 20, 0.65) 0%, rgba(7, 5, 20, 0.2) 40%, rgba(7, 5, 20, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(7, 5, 20, 0.52) 0%, rgba(7, 5, 20, 0.16) 40%, rgba(7, 5, 20, 0.7) 100%);
   z-index: 1;
 }
 
@@ -68,24 +70,34 @@
 }
 
 .about-hero__content {
-  max-width: 52rem;
+  max-width: 700px;
   color: #fff;
+  padding-top: 80px;   /* niche */
+  margin-left: -100px;   /* aur left */
 }
 
 .about-hero__eyebrow {
   display: inline-block;
   margin-bottom: 1rem;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: clamp(1rem, 1.65vw, 1.35rem);
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #d8b3ff;
+  color: #c9a23a;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45rem;
 }
 
 .about-hero__title {
-  font-size: clamp(3rem, 5vw, 4.5rem);
-  line-height: 1.02;
-  margin: 0 0 1.4rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 100px;
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0 0 2rem;
+  max-width: 700px;
 }
 
 .about-hero__subtitle {
@@ -115,9 +127,9 @@
 }
 
 .about-hero__cta {
-  background: #7b4de8;
+  background: var(--faina-purple);
   color: #fff;
-  box-shadow: 0 18px 40px rgba(123, 77, 232, 0.28);
+  box-shadow: 0 18px 40px rgba(84, 30, 97, 0.28);
 }
 
 .about-hero__secondary {
@@ -127,7 +139,7 @@
 }
 
 .about-hero__cta:hover {
-  background: #8a5af8;
+  background: var(--faina-purple-bright);
   transform: translateY(-1px);
 }
 
@@ -146,7 +158,7 @@
 
 .about-overview {
   padding: clamp(4rem, 6vw, 6rem) clamp(1rem, 3vw, 2.5rem);
-  background: #fbf8ff;
+  background: #faf8fb;
 }
 
 .about-overview__grid {
@@ -288,14 +300,14 @@
 
 .vision-card {
   background: #fff;
-  border: 1px solid rgba(123, 77, 232, 0.12);
+  border: 1px solid rgba(84, 30, 97, 0.12);
   border-radius: 1.75rem;
   padding: clamp(2rem, 2.5vw, 2.5rem);
-  box-shadow: 0 18px 50px rgba(123, 77, 232, 0.08);
+  box-shadow: 0 18px 50px rgba(84, 30, 97, 0.08);
 }
 
 .vision-card--accent {
-  background: #7b4de8;
+  background: var(--faina-purple);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.12);
 }
@@ -379,7 +391,7 @@
 
 .about-journey__text {
   margin: 0;
-  color: #63577c;
+  color: var(--faina-gray);
   font-size: 0.92rem;
   line-height: 1.65;
 }
@@ -388,7 +400,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 1rem;
-  background: #fbf8ff;
+  background: #faf8fb;
   overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(84, 30, 97, 0.08);
 }
@@ -415,21 +427,21 @@
 }
 
 .why-card {
-  background: #faf8ff;
+  background: #faf8fb;
   border-radius: 1.5rem;
   padding: clamp(1.75rem, 2vw, 2.25rem);
-  border: 1px solid rgba(123, 77, 232, 0.12);
-  box-shadow: 0 24px 54px rgba(123, 77, 232, 0.08);
+  border: 1px solid rgba(84, 30, 97, 0.12);
+  box-shadow: 0 24px 54px rgba(84, 30, 97, 0.08);
 }
 
 .why-card__icon {
-  width: 3rem;
-  height: 3rem;
+  width: 4.4rem;
+  height: 4.4rem;
   display: grid;
   place-items: center;
-  margin-bottom: 1rem;
-  font-size: 1.35rem;
-  background: rgba(123, 77, 232, 0.08);
+  margin-bottom: 1.2rem;
+  font-size: 2.2rem;
+  background: rgba(84, 30, 97, 0.08);
   border-radius: 1rem;
 }
 
@@ -440,7 +452,7 @@
 
 .why-card p {
   margin: 0;
-  color: #63577c;
+  color: var(--faina-gray);
   line-height: 1.8;
 }
 
@@ -474,7 +486,7 @@
   justify-content: center;
   padding: 0.95rem 1.75rem;
   background: #fff;
-  color: #5e3bd6;
+  color: var(--faina-purple);
   border-radius: 9999px;
   font-weight: 700;
   text-decoration: none;

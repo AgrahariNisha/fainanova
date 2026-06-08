@@ -21,16 +21,16 @@ export default function Footer() {
             and reliable supply chains.
           </p>
           <div className="site-footer__social">
-            <a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noreferrer">
               <IconLinkedIn />
             </a>
-            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer">
+            <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noreferrer">
               <IconInstagram />
             </a>
             <a href={`https://wa.me/91${PHONE}`} aria-label="WhatsApp" target="_blank" rel="noreferrer">
               <IconWhatsApp />
             </a>
-            <a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer">
+            <a href="https://youtu.be/pioRc1Dipjs?si=X3G45Dvgasu2nO80" aria-label="YouTube" target="_blank" rel="noreferrer">
               <IconYouTube />
             </a>
           </div>

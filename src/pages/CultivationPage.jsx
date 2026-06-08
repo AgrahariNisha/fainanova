@@ -1,36 +1,118 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Droplets, Globe2, Leaf, Sprout, Trees, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Globe2,
+  Leaf,
+  PackageCheck,
+  Recycle,
+  SearchCheck,
+  ShieldCheck,
+  Sprout,
+  TestTube2,
+  UsersRound,
+  Waves,
+  Wheat,
+} from "lucide-react";
 import cultivationHero from "../assets/cultivation.png";
+import storyHeroVideo from "../assets/about page vedio.mp4";
 import farmImg from "../assets/farm.png";
 import farmingImg from "../assets/farming.png";
 import grapesImg from "../assets/GRAPES.png";
 import harvestImg from "../assets/harvesting.png";
 import qualityImg from "../assets/Quality Inspection.png";
 import packingImg from "../assets/packing.png";
+import labImg from "../assets/examinelab.png";
+import PT from "../assets/PT.png";
+import WI from "../assets/WI.png";
+import CP from "../assets/CP.png";
+
 import "../styles/story-pages.css";
 
-const cultivationSteps = [
-  { title: "Farm Selection", text: "Careful selection of ideal locations and healthy plants.", image: farmImg },
-  { title: "Soil Management", text: "Maintaining soil health and fertility for optimal growth.", image: farmingImg },
-  { title: "Pruning & Training", text: "Structured pruning and training for better yield and quality.", image: grapesImg },
-  { title: "Irrigation Management", text: "Efficient irrigation techniques for consistent moisture.", image: cultivationHero },
-  { title: "Crop Protection", text: "Sustainable protection against pests and diseases.", image: farmImg },
-  { title: "Residue Monitoring", text: "Regular monitoring to ensure safe produce.", image: farmingImg },
-  { title: "Harvesting", text: "Harvesting at the right time for maximum quality.", image: harvestImg },
-  { title: "Quality Inspection", text: "Checks for size, color and freshness.", image: qualityImg },
-  { title: "Packing & Export", text: "Careful packing and timely export to global markets.", image: packingImg },
+const cultivationJourney = [
+  {
+    title: "Farm Selection",
+    heading: "Carefully Selected Growing Regions",
+    text: "We partner with growers in strategically selected agricultural regions known for favorable climatic conditions, fertile soils, and proven cultivation expertise.",
+    highlights: ["Traceable sourcing", "Experienced growers", "Quality-focused farming"],
+    image: farmImg,
+    icon: Sprout,
+  },
+  {
+    title: "Soil Management",
+    heading: "Building Quality from the Ground Up",
+    text: "Healthy soil forms the foundation of premium produce. Through ongoing soil assessments and nutrient management programs, we support sustainable crop development.",
+    highlights: ["Soil health monitoring", "Nutrient optimization", "Sustainable land practices"],
+    image: farmingImg,
+    icon: Globe2,
+  },
+  {
+    title: "Pruning & Training",
+    heading: "Optimizing Plant Performance",
+    text: "Proper canopy management improves sunlight exposure, airflow, and fruit uniformity, supporting superior crop quality.",
+    highlights: ["Better fruit development", "Improved airflow", "Enhanced productivity"],
+    image: PT,
+    icon: Wheat,
+  },
+  {
+    title: "Irrigation Management",
+    heading: "Precision Water Management",
+    text: "Efficient irrigation systems help maintain crop health while promoting responsible use of natural resources.",
+    highlights: ["Water efficiency", "Controlled irrigation", "Sustainable resource use"],
+    image: WI,
+    icon: Waves,
+  },
+  {
+    title: "Crop Protection",
+    heading: "Protecting Every Harvest",
+    text: "Integrated crop management practices help maintain healthy crops while supporting food safety and quality objectives.",
+    highlights: ["Crop health monitoring", "Preventive measures", "International compliance"],
+    image: CP,
+    icon: ShieldCheck,
+  },
+  {
+    title: "Residue Monitoring",
+    heading: "Meeting Global Requirements",
+    text: "Regular testing and monitoring programs help ensure compliance with international market standards.",
+    highlights: ["Food safety focus", "Quality assurance", "Market-specific compliance"],
+    image: labImg,
+    icon: TestTube2,
+  },
+  {
+    title: "Harvesting",
+    heading: "Harvested at Peak Freshness",
+    text: "Produce is harvested at the ideal maturity stage to preserve freshness, flavor, and shelf life.",
+    highlights: ["Optimal maturity", "Superior freshness", "Export-ready quality"],
+    image: harvestImg,
+    icon: Sprout,
+  },
+  {
+    title: "Quality Inspection",
+    heading: "Quality Checked at Every Stage",
+    text: "Each batch undergoes comprehensive inspections to ensure consistency and compliance with buyer specifications.",
+    highlights: ["Size grading", "Visual inspection", "Product consistency"],
+    image: qualityImg,
+    icon: SearchCheck,
+  },
+  {
+    title: "Packing & Export",
+    heading: "Prepared for Global Markets",
+    text: "Advanced packing procedures and efficient logistics ensure products reach customers in optimal condition.",
+    highlights: ["Export-grade packaging", "Cold chain integration", "Global distribution"],
+    image: packingImg,
+    icon: PackageCheck,
+  },
 ];
 
-const sustainableCards = [
+const partnerFocus = [
   {
     title: "Water Conservation",
     text: "Efficient irrigation techniques and water-saving practices for a sustainable future.",
-    icon: Droplets,
+    icon: Waves,
   },
   {
     title: "Farmer Development",
     text: "Training, resources and support to empower farmers and rural communities.",
-    icon: Users,
+    icon: UsersRound,
   },
   {
     title: "Responsible Farming",
@@ -40,59 +122,90 @@ const sustainableCards = [
   {
     title: "Carbon Reduction",
     text: "Cleaner practices that reduce footprint through energy, planting and handling improvements.",
-    icon: Globe2,
+    icon: Recycle,
   },
 ];
 
 export default function CultivationPage() {
   return (
-    <main className="story-page story-page--footer-gap">
-      <section className="story-hero">
-        <img src={cultivationHero} alt="Cultivated grape farm" className="story-hero__image" />
+    <main className="story-page story-page--footer-gap cultivation-story">
+      <section className="story-hero cultivation-story__hero">
+        <video
+          className="story-hero__video"
+          src={storyHeroVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={cultivationHero}
+        />
         <div className="story-hero__content">
-          <p className="story-eyebrow">Our Cultivation</p>
-          <h1 className="story-hero__title">Cultivating Quality From The Roots</h1>
+          <p className="story-eyebrow">Growing Excellence</p>
+          <h1 className="story-hero__title">Excellence Begins in the Field</h1>
           <p className="story-hero__text">
-            Our cultivation practices focus on producing fresh, high-quality agricultural products through
-            careful farming methods, sustainable practices and quality-focused processes.
+            Every exceptional harvest begins with careful planning, responsible cultivation, and an unwavering
+            commitment to quality.
           </p>
-          <Link to="/products" className="story-button">
-            Explore Our Products <ArrowRight size={18} />
+          <Link to="/request-quote" className="story-button">
+            Request a Quote <ArrowRight size={18} />
           </Link>
         </div>
       </section>
 
-      <section className="story-section">
+      <section className="story-section cultivation-story__intro">
         <div className="story-section__inner">
           <div className="story-section__head">
-            <h2>Committed To Sustainable Growth</h2>
+            <p className="story-eyebrow">Our Cultivation Journey</p>
+            <h2>From Farm to Global Markets</h2>
           </div>
-          <div className="process-line">
-            {cultivationSteps.map((step, index) => (
-              <article className="process-card" key={step.title}>
-                <img src={step.image} alt="" className="process-card__image" loading="lazy" />
-                <span className="process-card__num">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
-            ))}
+
+          <div className="cultivation-timeline">
+            {cultivationJourney.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <article className="cultivation-card" key={item.title}>
+                  <div className="cultivation-card__media">
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                  </div>
+                  <div className="cultivation-card__content">
+                    <div className="cultivation-card__icon">
+                      <Icon size={24} strokeWidth={1.8} />
+                    </div>
+                   <p className="cultivation-card__step">
+                         {item.title}
+                  </p>
+                    <h2>{item.heading}</h2>
+                    <p>{item.text}</p>
+                    <ul>
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <section className="story-section story-section--soft">
         <div className="story-section__inner">
-          <div className="feature-grid">
-            {sustainableCards.map((card) => {
-              const Icon = card.icon;
+          <div className="story-section__head">
+            <p className="story-eyebrow">Why Partner With Us</p>
+            <h2>Responsible Growth Practices</h2>
+          </div>
+          <div className="cultivation-focus">
+            {partnerFocus.map((item) => {
+              const Icon = item.icon;
               return (
-                <article className="feature-card" key={card.title}>
-                  <div className="feature-card__icon">
-                    <Icon size={24} />
+                <article className="cultivation-focus__card" key={item.title}>
+                  <div className="cultivation-focus__icon">
+                    <Icon size={30} strokeWidth={1.75} />
                   </div>
                   <div>
-                    <h3>{card.title}</h3>
-                    <p>{card.text}</p>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
                   </div>
                 </article>
               );
@@ -103,14 +216,17 @@ export default function CultivationPage() {
 
       <section className="story-cta">
         <div className="story-cta__inner">
-          <p className="story-eyebrow">Quality Begins At The Roots</p>
-          <h2>Every Stage Is Monitored With Care</h2>
+          <p className="story-eyebrow">Growing Quality. Delivering Trust.</p>
+          <h2>Every step is guided by quality and sustainability.</h2>
           <p>
-            From farm selection to packing, our cultivation process is built to help produce meet global
-            quality expectations with consistency.
+            From cultivation to export, every step of our journey is guided by quality, sustainability, and a
+            commitment to serving global markets.
           </p>
           <Link to="/request-quote" className="story-button story-button--gold">
-            Partner With Us <ArrowRight size={18} />
+            Request a Quote <ArrowRight size={18} />
+          </Link>
+          <Link to="/request-quote" className="story-button">
+            Contact Us <ArrowRight size={18} />
           </Link>
         </div>
       </section>

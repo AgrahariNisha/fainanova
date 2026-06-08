@@ -130,8 +130,6 @@
   transform-style: preserve-3d;
 }
 
-.flip-card:hover .flip-card__inner,
-.flip-card:focus-within .flip-card__inner,
 .flip-card--flipped .flip-card__inner {
   transform: rotateY(180deg);
 }
@@ -417,6 +415,9 @@
 }
 
 .global-presence__country-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   flex-shrink: 0;
   padding: 1rem 1.25rem;
   background: #faf8fb;
@@ -430,6 +431,27 @@
   font-size: inherit;
   transition: background 0.2s, transform 0.2s;
 }
+
+.global-presence__country-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 1.45rem;
+  overflow: hidden;
+  border-radius: 0.18rem;
+  background: #fff;
+  border: 1px solid rgba(84, 30, 97, 0.16);
+  line-height: 1;
+}
+
+.global-presence__country-flag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 
 .global-presence__country-item:hover {
   background: rgba(84, 30, 97, 0.08);

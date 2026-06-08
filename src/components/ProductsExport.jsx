@@ -13,6 +13,8 @@ import { downloadAllBrochures } from "../utils/downloadBrochures";
 function ProductFlipCard({ product }) {
 
   const [flipped, setFlipped] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [clicked, setClicked] = useState(false);
 
   const detailLink = `/products/${product.id}`;
 
@@ -21,8 +23,11 @@ function ProductFlipCard({ product }) {
   const handleCardClick = () => {
 
     setFlipped((f) => !f);
+    setClicked(true);
 
   };
+
+  const isFlipped = clicked ? flipped : hovered;
 
 
 
@@ -30,9 +35,14 @@ function ProductFlipCard({ product }) {
 
     <article
 
-      className={`flip-card${flipped ? " flip-card--flipped" : ""}`}
+      className={`flip-card${isFlipped ? " flip-card--flipped" : ""}${clicked ? " flip-card--clicked" : ""}`}
 
       onClick={handleCardClick}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false);
+        if (!flipped) setClicked(false);
+      }}
 
       onKeyDown={(e) => {
 
@@ -41,6 +51,7 @@ function ProductFlipCard({ product }) {
           e.preventDefault();
 
           setFlipped((f) => !f);
+          setClicked(true);
 
         }
 
@@ -157,4 +168,3 @@ export default function ProductsExport() {
   );
 
 }
-

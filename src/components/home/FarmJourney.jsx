@@ -1,14 +1,16 @@
-import { PackageCheck, Ship, ShoppingBasket, Snowflake, Sprout, Tractor, Wheat } from "lucide-react";
+import { PackageCheck, SearchCheck, Ship, ShoppingBasket, Snowflake, Sprout, Tractor, Users, Wheat } from "lucide-react";
 import { farmJourneySteps } from "../../data/homeContent";
 
 const journeyIcons = {
   "Farm Selection": Sprout,
-  Cultivation: Tractor,
-  Harvest: Wheat,
-  Packing: PackageCheck,
-  "Cold Chain": Snowflake,
-  Export: Ship,
-  "Retail Shelf": ShoppingBasket,
+  "Cultivation & Crop Care": Tractor,
+  Harvesting: Wheat,
+  "Sorting & Quality Inspection": SearchCheck,
+  "Packing & Pre-Cooling": PackageCheck,
+  "Cold Chain Management": Snowflake,
+  "Global Export Logistics": Ship,
+  "Retail Distribution": ShoppingBasket,
+  Consumer: Users,
 };
 
 export default function FarmJourney() {
@@ -16,8 +18,11 @@ export default function FarmJourney() {
     <section className="corp-section farm-journey" aria-labelledby="farm-journey-heading">
       <div className="corp-section__inner">
         <h2 id="farm-journey-heading" className="corp-section__title">
-          Farm to Consumer Journey
+          From Farm to Global Markets
         </h2>
+        <p className="corp-section__subtitle farm-journey__subtitle">
+          A fully integrated process ensuring quality, traceability, and freshness at every stage of the supply chain.
+        </p>
 
         <div className="farm-journey__track">
           <div className="farm-journey__line" aria-hidden="true" />
@@ -31,7 +36,11 @@ export default function FarmJourney() {
                   })()}
                   <span className="farm-journey__num">{i + 1}</span>
                 </div>
-                <p className="farm-journey__label">{step.label}</p>
+                <div className="farm-journey__copy">
+                  <p className="farm-journey__label">{step.label}</p>
+                  <h3 className="farm-journey__step-title">{step.title}</h3>
+                  <p className="farm-journey__desc">{step.desc}</p>
+                </div>
               </li>
             ))}
           </ol>

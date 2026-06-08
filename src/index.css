@@ -9,6 +9,27 @@
   -webkit-font-smoothing: antialiased;
 }
 
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+li,
+blockquote {
+  font-family: inherit;
+}
 
 * {
   margin: 0;

@@ -1,8 +1,11 @@
 /** Per-product detail page content — edit specs/packaging here anytime. */
 
 import grapesTypeImage from "../assets/typesgrapes.png";
+import bananaTypeImage from "../assets/BN.png";
+import pomegranateTypeImage from "../assets/PGM.png";
 
 const ALL_YEAR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// Edit each product's seasonal.months array to change the available months shown in the chart.
 
 export const productDetails = {
   grapes: {
@@ -14,30 +17,50 @@ export const productDetails = {
       "We offer five varieties of table grapes: Thompson White Seedless, Super Sonaka White Seedless, Flame Red Seedless, Sharad Black Seedless and Jumbo Black Seedless.",
       "Export-grade fruit with strict grading, cold-chain handling and reliable volumes for international buyers.",
     ],
-    specs: [
-      { heading: "Size", type: "text", text: "L, XL" },
+   specs: [
+  { heading: "Size", type: "text", text: "L, XL" },
+
+  {
+    heading: "Packaging",
+    type: "lines",
+    lines: [
       {
-        heading: "Packaging",
-        type: "lines",
-        lines: [
-          { strong: "Pouch packing:", text: "4.5 kg, 8.2 kg per carton." },
-          { text: '40" reefer - 20 pallets x 180 cartons + 1 pallet x 144 x 4.5 kg' },
-          { text: '40" reefer - 20 pallets x 108 cartons + 1 pallet x 72 x 8.2 kg' },
-          { strong: "Punnet packing:", text: "5 kg per carton." },
-          { text: '40" reefer - 20 pallets x 125 cartons + 1 pallet x 100 x 5 kg' },
-        ],
+        strong: "Pouch packing:",
+        text: "4.5 kg, 8.2 kg per carton.",
       },
-      { heading: "Total Soluble Solids", type: "text", text: "16 – 21 °Bx." },
+      {
+        text: '40" reefer - 20 pallets x 190 cartons + 1 pallet x 152 x 4.5 kg (TOTAL 3952 BOXES)',
+      },
+      {
+        text: '40" reefer - 20 pallets x 114 cartons + 1 pallet x 76 x 8.2 kg (TOTAL 2356 BOXES)',
+      },
+      {
+        strong: "Punnet packing:",
+        text: "5 kg per carton.",
+      },
+      {
+        text: '40" reefer - 20 pallets x 125 cartons + 1 pallet x 100 x 5 kg (TOTAL 2600 BOXES)',
+      },
     ],
-    seasonal: {
-      months: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
-      summary: "November to April",
-    },
+  },
+
+  {
+    heading: "Total Soluble Solids",
+    type: "text",
+    text: "16 – 21 °Bx.",
+  },
+],
+
+seasonal: {
+  months: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May"],
+  summary: "November to May",
+},
   },
 
   banana: {
     title: "Cavendish Banana",
     heroCaption: "Cavendish Banana",
+    heroImage: bananaTypeImage,
     paragraphs: [
       "The Company has the ability to harvest, process, and pack Indian Cavendish Banana in any required quantity and is seeking to expand its supply to international markets.",
       "In order to ensure quality, we at Faina Universal Co. help and promote farmers personally to fruit care banana for our export, assuring us of prime quality products and helping the community grow together with us.",
@@ -57,12 +80,16 @@ export const productDetails = {
         ],
       },
     ],
-    seasonal: { months: ALL_YEAR, summary: "All Year" },
+    seasonal: {
+      months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Sep", "Oct", "Nov", "Dec"],
+      summary: "Unavailable July and August",
+    },
   },
 
   pomegranate: {
     title: "Pomegranates",
     heroCaption: "Pomegranates",
+    heroImage: pomegranateTypeImage,
     paragraphs: [
       "We specialise in the supply of exquisite Bhagwa variety pomegranates from Maharashtra State.",
       "Premium export quality with consistent grading and reliable supply for international buyers.",

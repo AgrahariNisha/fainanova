@@ -17,13 +17,60 @@ import certAgmark from "../assets/certs/agmark.png";
 import certAeo from "../assets/certs/aeo.jpg";
 
 export const farmJourneySteps = [
-  { label: "Farm Selection", image: ourValuesImg },
-  { label: "Cultivation", image: heroImg },
-  { label: "Harvest", image: grapesImg },
-  { label: "Packing", image: packingImg },
-  { label: "Cold Chain", image: distributionImg },
-  { label: "Export", image: distributionImg },
-  { label: "Retail Shelf", image: grapesImg },
+  {
+    label: "Farm Selection",
+    title: "Carefully Selected Farms",
+    desc: "We partner with experienced growers and certified farms that follow international agricultural standards to ensure consistent quality and traceability from the very beginning.",
+    image: ourValuesImg,
+  },
+  {
+    label: "Cultivation & Crop Care",
+    title: "Growing with Precision",
+    desc: "Our cultivation practices focus on sustainable farming, crop health monitoring, optimized irrigation, and responsible crop protection to produce premium-quality fruits.",
+    image: heroImg,
+  },
+  {
+    label: "Harvesting",
+    title: "Harvested at Peak Freshness",
+    desc: "Every fruit is harvested at the ideal maturity stage to preserve freshness, flavor, and shelf life throughout the export journey.",
+    image: grapesImg,
+  },
+  {
+    label: "Sorting & Quality Inspection",
+    title: "Stringent Quality Control",
+    desc: "Each batch undergoes detailed inspection for size, color, firmness, and quality parameters to meet international buyer specifications.",
+    image: grapesImg,
+  },
+  {
+    label: "Packing & Pre-Cooling",
+    title: "Export-Ready Packaging",
+    desc: "Fresh produce is carefully packed and pre-cooled to maintain product integrity and prepare shipments for long-distance transportation.",
+    image: packingImg,
+  },
+  {
+    label: "Cold Chain Management",
+    title: "Preserving Freshness",
+    desc: "Temperature-controlled handling and storage ensure freshness is maintained from packhouse to destination market.",
+    image: distributionImg,
+  },
+  {
+    label: "Global Export Logistics",
+    title: "Reliable Worldwide Delivery",
+    desc: "With efficient logistics planning and strong shipping partnerships, we ensure timely and secure deliveries across global markets.",
+    image: distributionImg,
+  },
+  {
+    label: "Retail Distribution",
+    title: "Reaching Trusted Retailers",
+    desc: "Our products are distributed through importers, wholesalers, supermarkets, and retail chains across multiple countries.",
+    image: grapesImg,
+  },
+  {
+    label: "Consumer",
+    title: "Freshness Delivered",
+    desc: "The journey concludes with premium-quality produce reaching consumers worldwide, maintaining the freshness and quality established at the farm.",
+    image: grapesImg,
+  },
 ];
 
 export const infrastructureStats = [
@@ -31,7 +78,6 @@ export const infrastructureStats = [
   { end: 10, suffix: "+", label: "Packhouses" },
   { end: 8, suffix: "+", label: "Cold Storage" },
   { end: 100, suffix: "+", label: "Reefer Containers" },
-  { end: 15, suffix: "+", label: "Warehouses" },
 ];
 
 export const whyChooseUs = [
@@ -73,16 +119,34 @@ export const certifications = [
 
 export const sustainabilityItems = [
   {
+    title: "Water Conservation",
+    subtitle: "Preserving Every Drop",
+    desc: "We encourage efficient irrigation practices and responsible water management techniques to optimize resource utilization while supporting sustainable agricultural growth.",
+  },
+  {
     title: "Farmer Development",
-    desc: "Training and fair partnerships that help grower communities thrive.",
+    subtitle: "Empowering Farming Communities",
+    desc: "Through continuous engagement, knowledge sharing, and technical guidance, we help farming partners improve productivity, quality standards, and long-term profitability.",
   },
   {
-    title: "Ethical Sourcing",
-    desc: "Responsible supply chains built on transparency, fairness and trust.",
+    title: "Responsible Farming",
+    subtitle: "Cultivating with Care",
+    desc: "We promote responsible cultivation practices that focus on crop health, food safety, soil sustainability, and environmental responsibility throughout the growing cycle.",
   },
   {
-    title: "Environmental Commitment",
-    desc: "Sustainable practices that protect soil, water and long-term farm health.",
+    title: "Carbon Reduction",
+    subtitle: "Reducing Environmental Impact",
+    desc: "By optimizing logistics, improving operational efficiency, and supporting sustainable agricultural practices, we strive to minimize our environmental footprint.",
+  },
+  {
+    title: "Sustainable Packaging",
+    subtitle: "Packaging with Purpose",
+    desc: "We continuously explore packaging solutions that protect product quality while supporting environmental sustainability and reducing waste.",
+  },
+  {
+    title: "Ethical Business Practices",
+    subtitle: "Integrity in Every Partnership",
+    desc: "We are committed to transparency, accountability, and responsible business practices across our supply chain and stakeholder relationships.",
   },
 ];
 
@@ -116,12 +180,14 @@ export const footerLinks = {
     { label: "Global Presence", path: "/#global-presence" },
   ],
   products: [
-    { label: "Table Grapes", path: "/products" },
-    { label: "Fresh Fruits", path: "/products" },
+    { label: "Table Grapes", path: "/products/grapes" },
+    { label: "Cavendish Banana", path: "/products/banana" },
+    { label: "Tissue Culture Plant", path: "/products/import" },
   ],
   infrastructure: [
     { label: "Packhouses", path: "/infrastructure" },
     { label: "Cold Storage", path: "/infrastructure" },
+    { label: "Agrostore", path: "/infrastructure" },
     { label: "Logistics", path: "/infrastructure" },
   ],
   resources: [
